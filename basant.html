@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basant Cultural Showcase</title>
+
+<style>
+:root{
+    --Blue:#5637aa;
+    --dark:#1f2937;
+    --light:#fffbea;
+}
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:all 0.3s;
+}
+
+header{
+    background:var(--Blue);
+    padding:25px;
+    text-align:center;
+}
+
+header h1{ margin:0; }
+
+.language-switch{
+    margin-top:10px;
+}
+
+.language-switch button{
+    padding:6px 14px;
+    margin:4px;
+    cursor:pointer;
+    border:none;
+    background:#5637aa;
+    color:rgb(32, 30, 30);
+}
+
+section{ padding:40px 10%; }
+
+h2{ color:#1f1d1d; }
+
+img{ width:100%; border-radius:10px; margin-top:15px; }
+
+/* Cards and image grids */
+.cards, .image-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 8px 18px rgba(0,0,0,.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect on cards */
+.card:hover{
+    transform: scale(1.05);
+    box-shadow:0 12px 25px rgba(0,0,0,.2);
+}
+
+/* Timeline */
+.timeline{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.timeline button{
+    flex:1;
+    padding:15px;
+    cursor:pointer;
+    border:none;
+    background:#5637aa;
+    font-weight:bold;
+}
+
+.timeline-content{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 6px 15px rgba(0,0,0,.1);
+}
+/* Reviews Section */
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.review-form input,
+.review-form textarea {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    resize: none;
+}
+
+.review-form button {
+    width: 150px;
+    align-self: flex-start;
+    background: #5637aa;
+    color: white;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.review-form button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Review cards list */
+.reviews-list .card {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    background: #fff8dc; /* Light festive color */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reviews-list .card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.reviews-list strong {
+    color: #5637aa;
+}
+
+
+/* Footer */
+footer{
+    background:#27418a;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* Kite base style */
+.kite{
+    position:fixed;
+    top:-100px;
+    z-index:1000;
+    pointer-events:none;
+    will-change: transform;
+}
+
+/* Urdu RTL support */
+.rtl{
+    direction:rtl;
+    text-align:right;
+    font-family: 'Noto Nastaliq Urdu', serif;
+}
+</style>
+</head>
+<body>
+
+<!-- Kite container -->
+<div id="kiteContainer"></div>
+
+<!-- Background Music -->
+<audio id="music" autoplay loop>
+  <source src="./Lahore_Basant_Festival_2026_basantfestival_basant2026_480P.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+<div style="position:fixed;top:10px;right:10px;z-index:2000;">
+    <button onclick="toggleMusic()" style="padding:6px 12px;">Mute / Play Music</button>
+</div>
+
+<header>
+    <h1 id="title">Basant Cultural Showcase</h1>
+    <p id="subtitle">Celebrating Punjab’s Spring Festival</p>
+</header>
+
+<!-- History -->
+<section>
+    <h2 id="historyTitle">History of Basant in Pakistan</h2>
+    <p id="historyText">
+        Basant is a traditional spring festival celebrated in Punjab, especially Lahore.
+        It marks the arrival of spring and is associated with kite flying, music, food,
+        and poetry.
+    </p>
+    <img src="./background.jpg" alt="Basant Kites">
+</section>
+<!-- Food -->
+<section>
+    <h2 id="foodTitle">Traditional Basant Foods</h2>
+    <div class="image-row">
+        <div class="card">
+            <h4>Halwa</h4>
+            <img src="./halwa.jpg">
+        </div>
+        <div class="card">
+            <h4>Cholay</h4>
+            <img src="./Cholay.jpg">
+        </div>
+        <div class="card">
+            <h4>Meethe Chawal</h4>
+            <img src="./Meethe Chawal.jpg">
+        </div>
+        <div class="card">
+            <h4>Jalebi</h4>
+            <img src="./Jalebi.jpg">
+        </div>
+    </div>
+</section>
+<!-- Timeline -->
+<section>
+    <h2 id="timelineTitle">Interactive Basant Timeline</h2>
+    <div class="timeline">
+        <button onclick="showEvent(0)">Ancient Times</button>
+        <button onclick="showEvent(1)">Mughal Era</button>
+        <button onclick="showEvent(2)">Modern Pakistan</button>
+    </div>
+    <div class="timeline-content" id="timelineContent">
+        Basant originated as a seasonal spring celebration.
+    </div>
+</section>
+
+<!-- Reviews Section (Moved to Last) -->
+<section>
+    <h2 id="reviewsTitle">Visitor Reviews</h2>
+    <p>Share your experience of the Basant festival!</p>
+
+    <div class="review-form">
+        <input type="text" id="reviewerName" placeholder="Your Name" style="padding:8px; width:30%; margin:5px 0;">
+        <textarea id="reviewText" placeholder="Your Review" rows="3" style="padding:8px; width:50%; margin:5px 0;"></textarea>
+        <br>
+        <button onclick="submitReview()" style="padding:8px 16px; background:#5637aa; color:white; border:none; cursor:pointer;">Submit Review</button>
+    </div>
+
+    <div class="reviews-list" id="reviewsList" style="margin-top:20px;">
+        <!-- Reviews will appear here -->
+    </div>
+</section>
+<footer>
+    <p>Educational Project – Basant Cultural Showcase</p>
+</footer>
+
+<script>
+    
+// Language Data
+const data = {
+    en:{
+        title:"Basant Cultural Showcase",
+        subtitle:"Celebrating Punjab’s Spring Festival",
+        historyTitle:"History of Basant in Pakistan",
+        historyText:"Basant is a traditional spring festival celebrated in Punjab, especially Lahore. It marks the arrival of spring and is associated with kite flying, music, food, and poetry.",
+        poetryTitle:"Punjabi Poetry",
+        bulleh:"Bulleh Shah’s poetry reflects love, humanity, and spiritual freedom.",
+        waris:"Waris Shah portrayed Punjabi traditions, romance, and culture.",
+        foodTitle:"Traditional Basant Foods",
+        dressTitle:"Traditional Dress Styles",
+        dressText:"People wear yellow kurtas, chunri dupattas, and khussay.",
+        timelineTitle:"Interactive Basant Timeline",
+        timeline:[
+            "Basant originated as a seasonal spring celebration.",
+            "During the Mughal era, Basant became a royal cultural event.",
+            "In modern Pakistan, Basant is remembered as cultural heritage."
+        ]
+    },
+    ur:{
+        title:"بسنت ثقافتی نمائش",
+        subtitle:"پنجاب کے بہاری تہوار کی جھلک",
+        historyTitle:"پاکستان میں بسنت کی تاریخ",
+        historyText:"بسنت پنجاب کا روایتی بہاری تہوار ہے جو خاص طور پر لاہور میں منایا جاتا تھا۔",
+        poetryTitle:"پنجابی شاعری",
+        bulleh:"بلھے شاہ کی شاعری محبت اور انسانیت کی عکاس ہے۔",
+        waris:"وارث شاہ نے پنجابی ثقافت کو اجاگر کیا۔",
+        foodTitle:"بسنت کے روایتی کھانے",
+        dressTitle:"روایتی لباس",
+        dressText:"زرد کُرتے، چنری دوپٹے اور کھسے بسنت کی پہچان ہیں۔",
+        timelineTitle:"بسنت ٹائم لائن",
+        timeline:[
+            "بسنت بہار کی خوشی میں منائی جاتی تھی۔",
+            "مغل دور میں یہ شاہی تہوار بن گیا۔",
+            "جدید پاکستان میں بسنت ثقافتی ورثہ ہے۔"
+        ]
+    }
+};
+
+let currentLang="en";
+function setLanguage(lang){
+    currentLang=lang;
+    const d=data[lang];
+    title.innerText=d.title;
+    subtitle.innerText=d.subtitle;
+    historyTitle.innerText=d.historyTitle;
+    historyText.innerText=d.historyText;
+    poetryTitle.innerText=d.poetryTitle;
+    bulleh.innerText=d.bulleh;
+    waris.innerText=d.waris;
+    foodTitle.innerText=d.foodTitle;
+    dressTitle.innerText=d.dressTitle;
+    dressText.innerText=d.dressText;
+    timelineTitle.innerText=d.timelineTitle;
+    timelineContent.innerText=d.timeline[0];
+
+    if(lang==='ur'){ document.body.classList.add('rtl'); } 
+    else { document.body.classList.remove('rtl'); }
+}
+function showEvent(index){ timelineContent.innerText=data[currentLang].timeline[index]; }
+function createKite(){
+    const kite=document.createElement('img');
+    kite.src=kiteImages[Math.floor(Math.random()*kiteImages.length)];
+    kite.className='kite';
+    kite.style.width=(40+Math.random()*60)+'px';
+    kite.style.top=(-100-Math.random()*200)+'px';
+    kite.style.left=Math.random()*100+'vw';
+    kite.style.opacity=0.8;
+    kite.style.transition='transform 0.1s linear';
+
+    kiteContainer.appendChild(kite);
+
+    let x=parseFloat(kite.style.left);
+    let y=parseFloat(kite.style.top);
+    let speedX=1 + Math.random()*2;
+    let speedY=0.5 + Math.random()*1;
+    let angle=0;
+
+    function animate(){
+        x += speedX;
+        y += speedY;
+        angle += 2;
+        kite.style.transform=`translate(${x}px, ${y}px) rotate(${angle}deg)`;
+
+        if(y > window.innerHeight + 100 || x > window.innerWidth + 100){
+            kiteContainer.removeChild(kite);
+        } else {
+            requestAnimationFrame(animate);
+        }
+    }
+    animate();
+}
+// Reviews functionality
+function submitReview() {
+    const name = document.getElementById('reviewerName').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+
+    if(name === "" || text === "") {
+        alert("Please enter both your name and review.");
+        return;
+    }
+
+    const reviewDiv = document.createElement('div');
+    reviewDiv.className = 'card';  // Reuse card styling
+    reviewDiv.style.background="#fdf6e3";
+    reviewDiv.innerHTML = `<strong>${name}</strong><p>${text}</p>`;
+
+    const reviewsList = document.getElementById('reviewsList');
+    reviewsList.prepend(reviewDiv); // Show latest review on top
+
+    // Clear input fields
+    document.getElementById('reviewerName').value = '';
+    document.getElementById('reviewText').value = '';
+}
+// Generate kites continuously
+setInterval(createKite, 800);
+
+// Music toggle
+const music=document.getElementById('music');
+function toggleMusic(){ music.paused ? music.play() : music.pause(); }
+</script>
+</body>
+</html>
